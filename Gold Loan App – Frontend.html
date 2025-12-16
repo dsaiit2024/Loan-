@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gold Loan App – Frontend</title>
+
+  <!-- ================= CSS ================= -->
+  <style>
+    :root {
+      --gold: #d4af37;
+      --dark: #121212;
+      --card: #1f1f1f;
+      --text: #ffffff;
+      --muted: #b5b5b5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--dark);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    header h1 {
+      color: var(--gold);
+      font-size: 1.5rem;
+    }
+
+    nav a {
+      color: var(--text);
+      margin-left: 15px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .card h2 {
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: #2a2a2a;
+      color: var(--text);
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #d4af37, #f1d56b);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #000;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(212, 175, 55, 0.4);
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #2a2a2a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: var(--dark);
+      border-top: 1px solid #333;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <h1>AurumSmart</h1>
+    <nav>
+      <a href="http://127.0.0.1:5500/index.html#calculator">Calculator</a>
+      <a href="http://127.0.0.1:5500/index.html#apply">Apply</a>
+      <a href="http://127.0.0.1:5500/index.html#status">Status</a>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <div class="container">
+
+    <!-- Gold Loan Calculator -->
+    <div class="card" id="calculator">
+      <h2>Gold Loan Calculator</h2>
+      <div class="grid">
+        <div>
+          <label>Gold Weight (grams)</label>
+          <input type="number" id="weight" placeholder="e.g. 50">
+        </div>
+        <div>
+          <label>Gold Purity</label>
+          <select id="purity">
+            <option value="0.75">18 Karat</option>
+            <option value="0.83">20 Karat</option>
+            <option value="0.92">22 Karat</option>
+            <option value="1">24 Karat</option>
+          </select>
+        </div>
+        <div>
+          <label>Rate per Gram (₹)</label>
+          <input type="number" id="rate" placeholder="e.g. 6000">
+        </div>
+      </div>
+      <button onclick="calculateLoan()">Calculate Loan Amount</button>
+      <div class="result" id="calcResult">Enter details to calculate.</div>
+    </div>
+
+    <!-- Apply for Loan -->
+    <div class="card" id="apply">
+      <h2>Apply for Gold Loan</h2>
+      <div class="grid">
+        <div>
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div>
+          <label>Mobile Number</label>
+          <input type="tel" placeholder="10-digit number">
+        </div>
+        <div>
+          <label>Loan Amount (₹)</label>
+          <input type="number" placeholder="Requested amount">
+        </div>
+      </div>
+      <button onclick="submitApplication()">Submit Application</button>
+      <div class="result" id="applyResult"></div>
+    </div>
+
+    <!-- Loan Status -->
+    <div class="card" id="status">
+      <h2>Check Loan Status</h2>
+      <label>Application ID</label>
+      <input type="text" placeholder="e.g. GL12345">
+      <button onclick="checkStatus()">Check Status</button>
+      <div class="result" id="statusResult"></div>
+    </div>
+
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    © 2025 AurumSmart Gold Loan App | Frontend Demo
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    function calculateLoan() {
+      const weight = parseFloat(document.getElementById("weight").value);
+      const purity = parseFloat(document.getElementById("purity").value);
+      const rate = parseFloat(document.getElementById("rate").value);
+
+      if (isNaN(weight) || isNaN(rate)) {
+        document.getElementById("calcResult").innerText = "Please enter valid values.";
+        return;
+      }
+
+      const goldValue = weight * purity * rate;
+      const eligibleLoan = goldValue * 0.75; // 75% of gold value
+
+      document.getElementById("calcResult").innerHTML = `
+        Estimated Gold Value: ₹${goldValue.toFixed(2)} <br>
+        Eligible Loan Amount (75%): ₹${eligibleLoan.toFixed(2)}
+      `;
+    }
+
+    function submitApplication() {
+      document.getElementById("applyResult").innerText =
+        "Application submitted successfully! Our team will contact you.";
+    }
+
+    function checkStatus() {
+      document.getElementById("statusResult").innerText =
+        "Status: Under Verification";
+    }
+  </script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
